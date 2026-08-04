@@ -1,6 +1,6 @@
 # s4-to-mamba
 
-A curated index of structured state-space sequence models, organised by the
+A curated index of structured state-space sequence models, organized by the
 developmental lineage that runs from HiPPO and S4 through the diagonal and
 simplified variants to the selective models Mamba and Mamba-2, and on to
 state-space and attention hybrids.
@@ -11,7 +11,7 @@ Mamba*. It exists because a reference list in a PDF goes stale the day it is
 typeset, and because the numbers that circulate in this area frequently lose the
 conditions under which they were measured.
 
-Three things here are not in the usual list-of-papers repository:
+Four things here are not in the usual list-of-papers repository:
 
 - **Every entry is grouped by family under a stated membership rule**, so that
   models which reach subquadratic sequence mixing by other means are not silently
@@ -23,6 +23,10 @@ Three things here are not in the usual list-of-papers repository:
 - **Benchmark results carry their provenance**, including which averaging
   convention each source used and which widely quoted numbers are misattributed.
   See [`docs/benchmarks.md`](docs/benchmarks.md).
+- **Dynamic and cross-modal settings are separated into evaluated and not yet
+  evaluated**, so that the gap between the architectural argument and the
+  empirical record is explicit rather than implied. See
+  [`docs/dynamic-graphs.md`](docs/dynamic-graphs.md).
 
 Bibliographic metadata for every entry was checked against a publisher page, an
 arXiv record, a Crossref deposit or a proceedings listing, not against a citing
@@ -48,13 +52,13 @@ The verified BibTeX is in [`data/papers.bib`](data/papers.bib).
 ## Foundations
 
 Continuous-time state-space theory, the memory-projection results that supply the
-initialisation, and the layer that first unified the three views.
+initialization, and the layer that first unified the three views.
 
 | Work | Venue | Why it matters |
 |---|---|---|
-| [HiPPO: Recurrent Memory with Optimal Polynomial Projections](https://arxiv.org/abs/2008.07669) | NeurIPS 2020 | Derives the state matrix as an optimal online projection of the input history onto an orthogonal polynomial basis. This is where the initialisation comes from. |
+| [HiPPO: Recurrent Memory with Optimal Polynomial Projections](https://arxiv.org/abs/2008.07669) | NeurIPS 2020 | Derives the state matrix as an optimal online projection of the input history onto an orthogonal polynomial basis. This is where the initialization comes from. |
 | [Combining Recurrent, Convolutional, and Continuous-time Models with Linear State Space Layers](https://arxiv.org/abs/2110.13985) | NeurIPS 2021 | Shows the recurrent, convolutional and continuous-time views are the same layer. Computationally impractical, which is the problem S4 was written to solve. |
-| [How to Train Your HiPPO](https://arxiv.org/abs/2206.12037) | ICLR 2023 | Generalises the basis projections and explains the initialisations that the diagonal models inherit. |
+| [How to Train Your HiPPO](https://arxiv.org/abs/2206.12037) | ICLR 2023 | Generalizes the basis projections and explains the initializations that the diagonal models inherit. |
 
 ## The S4 family
 
@@ -66,12 +70,12 @@ these models.
 |---|---|---|
 | [Efficiently Modeling Long Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396) | ICLR 2022 | S4. Diagonal-plus-low-rank state matrix evaluated as a global convolution by FFT. First model to exceed chance on LRA Path-X at length 16,384. |
 | [Diagonal State Spaces are as Effective as Structured State Spaces](https://arxiv.org/abs/2203.14343) | NeurIPS 2022 | DSS. Drops the low-rank correction entirely and loses little. |
-| [On the Parameterization and Initialization of Diagonal State Space Models](https://arxiv.org/abs/2206.11893) | NeurIPS 2022 | S4D. Explains why diagonal works by deriving diagonal initialisations from the HiPPO analysis. Diagonal becomes the default after this. |
+| [On the Parameterization and Initialization of Diagonal State Space Models](https://arxiv.org/abs/2206.11893) | NeurIPS 2022 | S4D. Explains why diagonal works by deriving diagonal initializations from the HiPPO analysis. Diagonal becomes the default after this. |
 | [Simplified State Space Layers for Sequence Modeling](https://arxiv.org/abs/2208.04933) | ICLR 2023 | S5. Replaces the bank of single-input single-output systems with one multi-input multi-output state, and the FFT convolution with an associative parallel scan. |
-| [S4ND: Modeling Images and Videos as Multidimensional Signals](https://arxiv.org/abs/2210.06583) | NeurIPS 2022 | Extends the kernel to multiple spatial dimensions rather than serialising the input. |
+| [S4ND: Modeling Images and Videos as Multidimensional Signals](https://arxiv.org/abs/2210.06583) | NeurIPS 2022 | Extends the kernel to multiple spatial dimensions rather than serializing the input. |
 | [Liquid Structural State-Space Models](https://arxiv.org/abs/2209.12951) | ICLR 2023 | Adds an input-dependent correction to the state transition, an early step toward selectivity. |
 | [Hungry Hungry Hippos](https://arxiv.org/abs/2212.14052) | ICLR 2023 | H3. Stacked state-space layers with multiplicative interaction, plus a fused convolution kernel. |
-| [StableSSM](https://arxiv.org/abs/2311.14495) | ICML 2024 | Stable reparameterisation of the state transition, and the curse of memory. |
+| [StableSSM](https://arxiv.org/abs/2311.14495) | ICML 2024 | Stable reparameterization of the state transition, and the curse of memory. |
 
 ## Selective state-space models
 
@@ -81,7 +85,7 @@ view.
 
 | Work | Venue | Contribution |
 |---|---|---|
-| [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752) | COLM 2024 | S6. Input-dependent parameterisation with a hardware-aware fused selective scan. Note: rejected at ICLR 2024, accepted at COLM 2024; do not cite it as an ICLR paper. |
+| [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752) | COLM 2024 | S6. Input-dependent parameterization with a hardware-aware fused selective scan. Note: rejected at ICLR 2024, accepted at COLM 2024; do not cite it as an ICLR paper. |
 | [Transformers are SSMs: Structured State Space Duality](https://arxiv.org/abs/2405.21060) | ICML 2024, PMLR 235:10041–10071 | Mamba-2 and SSD. The state-space transformation matrix is semiseparable; the recurrent and attention-like forms are two orderings of the same contraction. Authors are Dao and Gu, alphabetical. |
 | [Theoretical Foundations of Deep Selective State-Space Models](https://arxiv.org/abs/2402.19047) | NeurIPS 2024 | What selective models can represent. |
 | [The Hidden Attention of Mamba Models](https://arxiv.org/abs/2403.01590) | ACL 2025 | Recovers attention-like maps from Mamba, useful for interpretability. |
@@ -111,7 +115,7 @@ distinction is kept explicit because several published taxonomies blur it.
 | Work | Venue | Mechanism |
 |---|---|---|
 | [RWKV: Reinventing RNNs for the Transformer Era](https://arxiv.org/abs/2305.13048) | Findings of EMNLP 2023 | Linear attention recast as a recurrence with learned exponential decay. |
-| [Hyena Hierarchy](https://arxiv.org/abs/2302.10866) | ICML 2023 | Implicitly parameterised long convolutions with elementwise gating. |
+| [Hyena Hierarchy](https://arxiv.org/abs/2302.10866) | ICML 2023 | Implicitly parameterized long convolutions with elementwise gating. |
 | [Mega: Moving Average Equipped Gated Attention](https://arxiv.org/abs/2209.10655) | ICLR 2023 | Single-head gated attention with an exponential moving average positional bias. |
 | [Toeplitz Neural Network](https://arxiv.org/abs/2305.04749) | ICLR 2023 | Token mixing by Toeplitz matrices built from relative position alone. |
 | [Long Range Language Modeling via Gated State Spaces](https://arxiv.org/abs/2206.13947) | ICLR 2023 | GSS. Gating over a diagonal state-space layer. |
@@ -153,11 +157,11 @@ Grouped by what property of the architecture the adaptation actually uses.
 
 ## Surveys
 
-Existing reviews, with what each is actually organised around. If you need
+Existing reviews, with what each is actually organized around. If you need
 exhaustive coverage of one application domain, the domain-specific surveys below
 are the better reference.
 
-| Survey | Scope | Organised by |
+| Survey | Scope | Organized by |
 |---|---|---|
 | [Mamba-360](https://doi.org/10.1016/j.engappai.2025.111279), *Eng. Appl. Artif. Intell.* 159:111279, 2025 | Multi-domain | Three model paradigms, then applications by domain |
 | [A Survey of Mamba](https://doi.org/10.1145/3819582), ACM TIST | Cross-domain | Architecture advances, modality adaptation, applications |
@@ -204,6 +208,6 @@ Additions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first: t
 one firm requirement is that entries carry verified metadata and that any
 performance figure comes with the configuration it was measured under.
 
-## Licence
+## License
 
-Released under the MIT Licence. See [`LICENSE`](LICENSE).
+Released under the MIT License. See [`LICENSE`](LICENSE).
